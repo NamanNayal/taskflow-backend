@@ -1,0 +1,156 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum OrgRole {
+  ORG_ADMIN
+  MEMBER
+}
+
+enum TaskStatus {
+  TODO
+  IN_PROGRESS
+  REVIEW
+  DONE
+}
+
+enum TaskPriority {
+  LOW
+  MEDIUM
+  HIGH
+  URGENT
+}
+
+model User {
+  id              String           @id @default(uuid())
+  email           String           @unique
+  password        String           // ADDED: Required for authentication
+  name            String
+  created_at      DateTime         @default(now())
+  updated_at      DateTime         @updatedAt
+  
+  org_memberships OrgMember[]
+  assigned_tasks  TaskAssignment[]
+  comments        Comment[]
+  refresh_tokens  RefreshToken[]
+
+  @@map("users")
+}
+
+model Organization {
+  id         String   @id @default(uuid())
+  name       String
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+  
+  members    OrgMember[]
+  projects   Project[]
+  tasks      Task[]
+  comments   Comment[] // ADDED: Strict isolation relation
+
+  @@map("organizations")
+}
+
+model OrgMember {
+  id         String       @id @default(uuid())
+  user_id    String
+  org_id     String
+  role       OrgRole      @default(MEMBER)
+  created_at DateTime     @default(now())
+  
+  user       User         @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  org        Organization @relation(fields: [org_id], references: [id], onDelete: Cascade)
+
+  @@unique([user_id, org_id])
+  @@index([org_id]) // ADDED: Faster lookups for "get all members in org"
+  @@map("org_members")
+}
+
+model Project {
+  id          String       @id @default(uuid())
+  name        String
+  description String?
+  org_id      String
+  created_at  DateTime     @default(now())
+  updated_at  DateTime     @updatedAt
+  deleted_at  DateTime?
+  
+  org         Organization @relation(fields: [org_id], references: [id], onDelete: Cascade)
+  tasks       Task[]
+
+  @@index([org_id]) 
+  @@map("projects")
+}
+
+model Task {
+  id          String       @id @default(uuid())
+  title       String
+  description String?
+  status      TaskStatus   @default(TODO)
+  priority    TaskPriority @default(MEDIUM)
+  project_id  String
+  org_id      String
+  created_at  DateTime     @default(now())
+  updated_at  DateTime     @updatedAt
+  deleted_at  DateTime?
+  due_date    DateTime?
+
+  project     Project          @relation(fields: [project_id], references: [id], onDelete: Cascade)
+  org         Organization     @relation(fields: [org_id], references: [id], onDelete: Cascade)
+  assignments TaskAssignment[]
+  comments    Comment[]
+
+  // IMPROVED: Composite indexes for ultra-fast multi-tenant querying
+  @@index([org_id, project_id])
+  @@index([org_id, status])
+  @@map("tasks")
+}
+
+model TaskAssignment {
+  id         String   @id @default(uuid())
+  task_id    String
+  user_id    String
+  created_at DateTime @default(now())
+
+  task       Task     @relation(fields: [task_id], references: [id], onDelete: Cascade)
+  user       User     @relation(fields: [user_id], references: [id], onDelete: Cascade)
+
+  @@unique([task_id, user_id])
+  @@index([user_id])
+  @@index([task_id]) // ADDED: Faster lookups for "who is assigned to this task"
+  @@map("task_assignments")
+}
+
+model Comment {
+  id         String       @id @default(uuid())
+  content    String
+  task_id    String
+  user_id    String
+  org_id     String       // ADDED: Deep multi-tenancy constraint
+  created_at DateTime     @default(now())
+  updated_at DateTime     @updatedAt
+
+  task       Task         @relation(fields: [task_id], references: [id], onDelete: Cascade)
+  user       User         @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  org        Organization @relation(fields: [org_id], references: [id], onDelete: Cascade)
+
+  @@index([org_id, task_id]) // ADDED: Fetch all comments for a task securely
+  @@map("comments")
+}
+
+model RefreshToken {
+  id         String   @id @default(uuid())
+  token      String   @unique
+  user_id    String
+  expires_at DateTime
+  created_at DateTime @default(now())
+
+  user       User     @relation(fields: [user_id], references: [id], onDelete: Cascade)
+
+  @@index([user_id])
+  @@map("refresh_tokens")
+}

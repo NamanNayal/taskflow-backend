@@ -1,0 +1,57 @@
+{
+  "info": {
+    "name": "TaskFlow API Collection",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"email\": \"alice@acme.com\",\n    \"password\": \"password123\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "http://localhost:3000/auth/login", "protocol": "http", "host": ["localhost"], "port": "3000", "path": ["auth", "login"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Tasks & Background Jobs",
+      "item": [
+        {
+          "name": "Assign Task",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer YOUR_TOKEN_HERE", "type": "text" },
+              { "key": "x-org-id", "value": "YOUR_ORG_ID_HERE", "type": "text" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"assignee_id\": \"USER_ID_TO_ASSIGN\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "http://localhost:3000/tasks/TASK_ID_HERE/assign", "protocol": "http", "host": ["localhost"], "port": "3000", "path": ["tasks", "TASK_ID_HERE", "assign"] }
+          }
+        },
+        {
+          "name": "Check Job Status",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer YOUR_TOKEN_HERE", "type": "text" }
+            ],
+            "url": { "raw": "http://localhost:3000/jobs/JOB_ID_HERE", "protocol": "http", "host": ["localhost"], "port": "3000", "path": ["jobs", "JOB_ID_HERE"] }
+          }
+        }
+      ]
+    }
+  ]
+}
