@@ -27,7 +27,6 @@ export const getTasks = async (req, res, next) => {
 
 export const getTaskById = async (req, res, next) => {
   try {
-    // Note: If you already have this in your file, you can keep yours!
     const task = await taskService.getTasks(req.org_id, { id: req.params.id }, getPaginationOptions(1, 1));
     res.status(200).json({ data: task.tasks[0], code: 'SUCCESS', details: {} });
   } catch (error) {
@@ -53,7 +52,6 @@ export const deleteTask = async (req, res, next) => {
   }
 };
 
-// Your existing assignTask controller logic goes here
 export const assignTask = async (req, res, next) => {
   try {
     const result = await taskService.assignTask(req.org_id, req.params.id, req.body.assignee_id);

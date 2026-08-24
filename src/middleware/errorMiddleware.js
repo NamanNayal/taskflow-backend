@@ -9,5 +9,4 @@ export const errorMiddleware = (err, req, res, next) => {
   });
 };
 
-// Provide a default export as a safety fallback
 export default errorMiddleware;

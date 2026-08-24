@@ -37,7 +37,7 @@ export const swaggerDocument = {
       post: {
         summary: 'Login user',
         tags: ['Authentication'],
-        security: [], // No auth required for login
+        security: [], 
         requestBody: {
           required: true,
           content: {

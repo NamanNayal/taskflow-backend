@@ -9,15 +9,8 @@ const emailWorker = new Worker(
     console.log(`[Worker] Processing job ${job.id}: ${job.name}`);
     const { to, subject, body } = job.data;
 
-    // Simulate an external API call to send an email (Mocking as allowed by the brief)
     await new Promise((resolve) => setTimeout(resolve, 500));
 
-    // Optional: Uncomment the lines below to simulate failures and test the retry/backoff logic!
-    /*
-    if (Math.random() > 0.3) {
-      throw new Error('Simulated email provider timeout!');
-    }
-    */
 
     console.log(` [SUCCESS] Email sent to: ${to} | Subject: ${subject}`);
     
@@ -25,7 +18,7 @@ const emailWorker = new Worker(
   },
   {
     connection: redisConnection,
-    // Task 04 Bonus: Global email rate limit — 50 emails/minute
+ 
     limiter: {
       max: 50,
       duration: 60000 
@@ -33,7 +26,6 @@ const emailWorker = new Worker(
   }
 );
 
-// Listeners for reporting and dead-letter queue (DLQ) tracking
 emailWorker.on('completed', (job) => {
   console.log(` Job ${job.id} completed successfully after ${job.attemptsMade} attempt(s).`);
 });

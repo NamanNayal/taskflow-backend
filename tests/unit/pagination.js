@@ -17,7 +17,6 @@ describe('Pagination Utils', () => {
       expect(result).toEqual({ skip: 0, take: 1, page: 1, limit: 1 });
     });
 
-    // ADDED: The security test to ensure our database doesn't get DDOS'd
     it('should cap the limit at the maximum allowed value (100)', () => {
       const result = getPaginationOptions(1, 999999);
       expect(result).toEqual({ skip: 0, take: 100, page: 1, limit: 100 });

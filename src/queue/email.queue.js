@@ -12,16 +12,13 @@ export const enqueueEmailNotification = async (jobName, jobData) => {
     return { id: `mock-job-${Date.now()}` };
   }
 
-  // Task 04 Requirements: 3 retries, exponential backoff (1s -> 2s -> 4s)
-  // Note: 'attempts: 4' means 1 initial run + 3 retries.
   const job = await emailQueue.add(jobName, jobData, {
     attempts: 4, 
     backoff: {
       type: 'exponential',
-      delay: 1000 // Retry 1 = 1s, Retry 2 = 2s, Retry 3 = 4s
+      delay: 1000 
     },
-    // Bonus: Deduplicate jobs with the same ID within the system
-    // Using task ID and user ID guarantees we don't send duplicates
+
     jobId: `assign_${jobData.taskId}_${jobData.assigneeId}` 
   });
   

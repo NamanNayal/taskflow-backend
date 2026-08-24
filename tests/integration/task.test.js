@@ -11,7 +11,6 @@ describe('Task Integration Tests', () => {
 
   beforeEach(async () => {
     await cleanDatabase();
-    // Clear out any captured jobs before each test
     testCapturedJobs.length = 0;
 
     orgA = await prisma.organization.create({ data: { name: 'Org A' } });
@@ -73,7 +72,7 @@ describe('Task Integration Tests', () => {
 
     expect(response.status).toBe(200);
     
-    // Assert that the email notification job was cleanly captured
+
     expect(testCapturedJobs).toHaveLength(1);
     expect(testCapturedJobs[0].jobName).toBe('send_assignment_email');
     expect(testCapturedJobs[0].jobData.taskId).toBe(taskA.id);

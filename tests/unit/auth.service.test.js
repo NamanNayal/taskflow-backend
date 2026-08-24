@@ -24,7 +24,7 @@ describe('Core Utilities & Error Unit Tests', () => {
 
     it('should enforce maximum security limits', () => {
       const options = getPaginationOptions(1, 5000);
-      expect(options.limit).toBe(100); // MAX_LIMIT cap
+      expect(options.limit).toBe(100); 
     });
   });
 

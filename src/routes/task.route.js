@@ -12,11 +12,10 @@ router.get('/:id', taskController.getTaskById);
 router.put('/:id', taskController.updateTask);
 router.delete('/:id', taskController.deleteTask);
 
-// Assignments
-router.post('/:id/assign', taskController.assignTask);
-router.post('/:id/unassign', taskController.unassignTask); // Pass assignee_id in body
 
-// Project Dashboard Requirement
+router.post('/:id/assign', taskController.assignTask);
+router.post('/:id/unassign', taskController.unassignTask); 
+
 router.get('/dashboard/:projectId', taskController.getProjectDashboard);
 
 export default router;

@@ -4,7 +4,7 @@ import { authenticate } from '../middleware/auth.middleware.js';
 
 const router = Router();
 
-// Apply tenant isolation to all project routes
+
 router.use(authenticate);
 
 router.post('/', projectController.createProject);

@@ -28,7 +28,7 @@ enum TaskPriority {
 model User {
   id              String           @id @default(uuid())
   email           String           @unique
-  password        String           // ADDED: Required for authentication
+  password        String           
   name            String
   created_at      DateTime         @default(now())
   updated_at      DateTime         @updatedAt
@@ -50,7 +50,7 @@ model Organization {
   members    OrgMember[]
   projects   Project[]
   tasks      Task[]
-  comments   Comment[] // ADDED: Strict isolation relation
+  comments   Comment[] 
 
   @@map("organizations")
 }
@@ -66,7 +66,7 @@ model OrgMember {
   org        Organization @relation(fields: [org_id], references: [id], onDelete: Cascade)
 
   @@unique([user_id, org_id])
-  @@index([org_id]) // ADDED: Faster lookups for "get all members in org"
+  @@index([org_id]) 
   @@map("org_members")
 }
 
@@ -104,7 +104,6 @@ model Task {
   assignments TaskAssignment[]
   comments    Comment[]
 
-  // IMPROVED: Composite indexes for ultra-fast multi-tenant querying
   @@index([org_id, project_id])
   @@index([org_id, status])
   @@map("tasks")

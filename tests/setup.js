@@ -23,7 +23,6 @@ export const createTestApp = () => {
   app.use(express.json());
   app.use('/auth', authRoutes);
   
-  // Use the actual real controllers here!
   app.post('/tasks/:id/assign', authenticate, assignTask);
   app.get('/tasks/:id', authenticate, getTaskById);
   

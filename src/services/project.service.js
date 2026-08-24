@@ -41,7 +41,6 @@ export const getProjectById = async (orgId, projectId) => {
 };
 
 export const updateProject = async (orgId, projectId, data) => {
-  // First, ensure it exists and belongs to the org
   await getProjectById(orgId, projectId); 
 
   return await prisma.project.update({
@@ -53,7 +52,6 @@ export const updateProject = async (orgId, projectId, data) => {
 export const deleteProject = async (orgId, projectId) => {
   await getProjectById(orgId, projectId); 
 
-  // Implementing Soft Delete Bonus requirement
   await prisma.project.update({
     where: { id: projectId },
     data: { deleted_at: new Date() }

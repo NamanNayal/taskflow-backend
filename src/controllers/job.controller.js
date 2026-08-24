@@ -1,6 +1,5 @@
 import * as jobService from '../services/job.service.js';
 
-// FIXED: Added 'next' to the function parameters
 export const getJob = async (req, res, next) => {
   try {
     const { id } = req.params;
@@ -12,7 +11,7 @@ export const getJob = async (req, res, next) => {
       details: {}
     });
   } catch (error) {
-    // FIXED: Pass the error to our global Express error handler
+  
     next(error);
   }
 };

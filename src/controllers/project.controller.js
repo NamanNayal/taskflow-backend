@@ -17,7 +17,7 @@ export const getProjects = async (req, res, next) => {
     
     const result = await projectService.getProjects(req.org_id, pagination);
     
-    // Using your flattened pagination formatter
+  
     const formattedResponse = formatPaginatedResponse(
       result.projects, 
       result.total, 
@@ -52,7 +52,7 @@ export const updateProject = async (req, res, next) => {
 export const deleteProject = async (req, res, next) => {
   try {
     await projectService.deleteProject(req.org_id, req.params.id);
-    res.status(204).send(); // 204 No Content is standard for successful deletion
+    res.status(204).send(); 
   } catch (error) {
     next(error);
   }
